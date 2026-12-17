@@ -22,18 +22,24 @@ class MainActivity : Activity() {
         findViewById<TextView>(R.id.today).text =
             "$weekday ${Jalali.digits(j.day)} ${Jalali.monthNames[j.month - 1]} ${Jalali.digits(j.year)}"
 
+        findViewById<Button>(R.id.add_date_widget).setOnClickListener {
+            pin(ComponentName(this, DateWidgetProvider::class.java))
+        }
         findViewById<Button>(R.id.add_widget).setOnClickListener {
-            val mgr = AppWidgetManager.getInstance(this)
-            val provider = ComponentName(this, CalendarWidgetProvider::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && mgr.isRequestPinAppWidgetSupported) {
-                mgr.requestPinAppWidget(provider, null, null)
-            } else {
-                Toast.makeText(
-                    this,
-                    "روی صفحه اصلی نگه دار ← ویجت‌ها ← تقویم شمسی",
-                    Toast.LENGTH_LONG
-                ).show()
-            }
+            pin(ComponentName(this, CalendarWidgetProvider::class.java))
+        }
+    }
+
+    private fun pin(provider: ComponentName) {
+        val mgr = AppWidgetManager.getInstance(this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && mgr.isRequestPinAppWidgetSupported) {
+            mgr.requestPinAppWidget(provider, null, null)
+        } else {
+            Toast.makeText(
+                this,
+                "روی صفحه اصلی نگه دار ← ویجت‌ها ← تقویم شمسی",
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 }

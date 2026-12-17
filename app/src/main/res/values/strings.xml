@@ -2,4 +2,7 @@
 <resources>
     <string name="app_name">تقویم شمسی</string>
     <string name="widget_description">تقویم ماهانه شمسی (بدون ساعت)</string>
+    <string name="widget_month_label">تقویم ماهانه</string>
+    <string name="date_widget_label">تاریخ شمسی</string>
+    <string name="date_widget_description">تاریخ امروز به شمسی، کوچک (۲×۱)</string>
 </resources>
